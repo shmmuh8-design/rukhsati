@@ -402,6 +402,12 @@ pre.msg{white-space:pre-wrap;font:.9rem/1.8 var(--body);background:#0b0b0e;borde
   <!-- ===== تعلّم ===== -->
   <section class="view" id="v-learn" hidden>
     <h1 class="vtitle" data-t="lrnT">تعلّم السياقة</h1>
+    <div class="card gov-src" style="display:grid;gap:6px;border-inline-start:4px solid #f5c542">
+      <b data-t="srcH">📌 المصدر الرسمي</b>
+      <p style="margin:0;font-size:.92rem;line-height:1.6" data-t="srcP">محتوى التعلّم هنا تعليمي ومبسّط. المرجع الرسمي لقوانين المرور والإشارات واشتراطات رخصة القيادة في سلطنة عُمان هو شرطة عُمان السلطانية.</p>
+      <a href="https://www.rop.gov.om" target="_blank" rel="noopener" style="font-weight:700;color:#f5c542" data-t="srcL">🔗 شرطة عُمان السلطانية — rop.gov.om</a>
+      <small style="opacity:.8" data-t="srcN">رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.</small>
+    </div>
     <div class="segbar" id="lrnSeg"></div>
     <div id="lrnBody" style="display:grid;gap:12px"></div>
   </section>
@@ -462,7 +468,8 @@ const T = {
   hk1:['طريقك نحو','Your road to'], hk2:['رخصة القيادة','a driving licence'], hk3:['يبدأ من هنا','starts here'], heroB:['ابحث الآن','Search now'],
   stN:['معلّم مسجّل','Instructors'], stW:['ولاية مغطّاة','Wilayats covered'], stP:['أقل سعر حصة (ر.ع)','Lowest lesson (OMR)'], allB:['عرض الكل ‹','See all ›'],
   findT:['ابحث عن معلّم','Find an instructor'], findS:['اختار محافظتك وولايتك ونوع الجير، وقارن الأسعار.','Pick your governorate, wilayat and gearbox, and compare prices.'],
-  bookT:['حصصي','My lessons'], bookS:['تابع مواعيد حصصك وتقدّمك لين الاختبار.','Track your lesson times and progress to the test.'], lrnT:['تعلّم السياقة','Learn to drive']
+  bookT:['حصصي','My lessons'], bookS:['تابع مواعيد حصصك وتقدّمك لين الاختبار.','Track your lesson times and progress to the test.'], lrnT:['تعلّم السياقة','Learn to drive'],
+  srcH:['📌 المصدر الرسمي','📌 Official source'], srcP:['محتوى التعلّم هنا تعليمي ومبسّط. المرجع الرسمي لقوانين المرور والإشارات واشتراطات رخصة القيادة في سلطنة عُمان هو شرطة عُمان السلطانية.','The learning content here is simplified and educational. The official reference for traffic laws, road signs and driving-licence requirements in Oman is the Royal Oman Police.'], srcL:['🔗 شرطة عُمان السلطانية — rop.gov.om','🔗 Royal Oman Police — rop.gov.om'], srcN:['رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.','Rukhsati is a private app, not affiliated with any government entity.']
 };
 const S = Object.assign({ gov:'مسقط', area:'السيب', gear:'any', sex:'any' }, LS.get('rk-s', {}));
 const omr = n => (Math.round(n*1000)/1000).toLocaleString('en',{maximumFractionDigits:3});

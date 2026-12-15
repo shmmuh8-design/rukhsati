@@ -469,6 +469,7 @@ const T = {
   stN:['معلّم مسجّل','Instructors'], stW:['ولاية مغطّاة','Wilayats covered'], stP:['أقل سعر حصة (ر.ع)','Lowest lesson (OMR)'], allB:['عرض الكل ‹','See all ›'],
   findT:['ابحث عن معلّم','Find an instructor'], findS:['اختار محافظتك وولايتك ونوع الجير، وقارن الأسعار.','Pick your governorate, wilayat and gearbox, and compare prices.'],
   bookT:['حصصي','My lessons'], bookS:['تابع مواعيد حصصك وتقدّمك لين الاختبار.','Track your lesson times and progress to the test.'], lrnT:['تعلّم السياقة','Learn to drive'],
+  srcS:['📌 المصدر الرسمي لقوانين المرور والرخص: شرطة عُمان السلطانية','📌 Official source for traffic laws & licensing: Royal Oman Police'], srcX:['رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.','Rukhsati is a private app and is not affiliated with any government entity.'],
   srcH:['📌 المصدر الرسمي','📌 Official source'], srcP:['محتوى التعلّم هنا تعليمي ومبسّط. المرجع الرسمي لقوانين المرور والإشارات واشتراطات رخصة القيادة في سلطنة عُمان هو شرطة عُمان السلطانية.','The learning content here is simplified and educational. The official reference for traffic laws, road signs and driving-licence requirements in Oman is the Royal Oman Police.'], srcL:['🔗 شرطة عُمان السلطانية — rop.gov.om','🔗 Royal Oman Police — rop.gov.om'], srcN:['رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.','Rukhsati is a private app, not affiliated with any government entity.']
 };
 const S = Object.assign({ gov:'مسقط', area:'السيب', gear:'any', sex:'any' }, LS.get('rk-s', {}));
@@ -477,6 +478,22 @@ const OMR = () => L('ر.ع','OMR');
 function toast(t){ const e=$('toast'); e.textContent=t; e.hidden=false; clearTimeout(e._t); e._t=setTimeout(()=>e.hidden=true,2600); }
 function el(tag, attrs, ...kids){ const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs||{})){ if(k==='text') e.textContent=v; else if(k.startsWith('on')) e[k]=v; else e.setAttribute(k,v); } kids.flat().forEach(k=>k!=null&&e.append(k)); return e; }
 
+// مصدر المعلومات الحكومية ظاهر في كل الصفحات (سياسة جوجل: الادعاءات المضللة)
+(function govSource(){
+  const ROP = 'https://www.rop.gov.om';
+  const line = () => { const d = document.createElement('div'); d.className = 'src-line';
+    d.innerHTML = '<span data-t="srcS">📌 المصدر الرسمي لقوانين المرور والرخص: شرطة عُمان السلطانية</span> — <a class="src-link" href="' + ROP + '">rop.gov.om</a><br><small data-t="srcX">رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.</small>'; return d; };
+  document.querySelectorAll('section.view').forEach(v => { if(!v.querySelector(':scope > .src-line')) v.appendChild(line()); });
+  const home = document.getElementById('v-home'), card = document.querySelector('#v-learn .gov-src');
+  if(home && card && !home.querySelector('.gov-src')){ const c = card.cloneNode(true); const hero = home.querySelector('.hero'); hero ? hero.after(c) : home.prepend(c); }
+  document.querySelectorAll('.gov-src a').forEach(a => a.classList.add('src-link'));
+  const st = document.createElement('style');
+  st.textContent = '.src-line{margin:18px 4px 6px;padding:10px 12px;border-radius:12px;background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.35);font-size:.85rem;line-height:1.6;text-align:center}.src-line a{color:#f5c542;font-weight:700}.src-line small{opacity:.8}#v-home .gov-src{margin:12px 0}';
+  document.head.appendChild(st);
+  document.addEventListener('click', e => { const a = e.target.closest('a.src-link'); if(!a) return; e.preventDefault();
+    try{ const B = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser; if(B && B.open){ B.open({ url: ROP }); return; } }catch(x){}
+    const w = window.open(ROP, '_blank'); if(!w) location.href = ROP; });
+})();
 function applyLang(){
   document.documentElement.lang = LANG; document.documentElement.dir = EN() ? 'ltr' : 'rtl';
   document.querySelectorAll('[data-t]').forEach(n => { const v = T[n.dataset.t]; if(v) n.textContent = v[EN()?1:0]; });

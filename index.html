@@ -8,7 +8,6 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script src="config.js"></script>
-<script src="rk-learn.js"></script>
 <title>رخصتي</title>
 <style>
 @font-face{font-family:"Cairo";src:url(fonts/cairo.woff) format("woff");font-weight:200 1000;font-display:swap}
@@ -220,7 +219,7 @@ select,textarea,input[type=text],input[type=tel],input[type=number],input[type=d
 .qrev p{margin:2px 0}
 
 /* tab bar */
-#tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(700px,calc(100% - 20px));height:var(--tabh);z-index:25;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:24px;background:rgba(18,18,22,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+#tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(700px,calc(100% - 20px));height:var(--tabh);z-index:25;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:24px;background:rgba(18,18,22,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
 #tabbar button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;font-weight:800;border-radius:18px}
 #tabbar button[aria-current="page"]{color:var(--gold);background:radial-gradient(80% 90% at 50% 100%,rgba(242,193,78,.18),transparent 70%)}
 #tabbar .ico{width:25px;height:25px}
@@ -297,7 +296,7 @@ pre.msg{white-space:pre-wrap;font:.9rem/1.8 var(--body);background:#0b0b0e;borde
 <header class="appbar pad">
   <div class="wrap">
     <div class="langsw" role="group" aria-label="Language / اللغة"><button type="button" id="lnEn" lang="en">EN</button><button type="button" id="lnAr" lang="ar">ع</button></div>
-    <div class="brandbox"><div class="plate" aria-hidden="true" id="plate">ت</div><div class="brandtxt"><b id="brand" data-t="brand">رخصتي</b><small data-t="tag">تعليم السياقة في عُمان</small></div></div>
+    <div class="brandbox"><div class="plate" aria-hidden="true" id="plate">ت</div><div class="brandtxt"><b id="brand" data-t="brand">رخصتي</b><small data-t="tag">منصة معلّمي السياقة في عُمان</small></div></div>
     <div class="acctbox"><button class="ghost" type="button" id="outTop" hidden>🚪 خروج</button><button class="ghost" type="button" id="joinTop">👤 دخول</button></div>
   </div>
 </header>
@@ -333,9 +332,9 @@ pre.msg{white-space:pre-wrap;font:.9rem/1.8 var(--body);background:#0b0b0e;borde
         </svg>
       </div>
       <div class="htxt">
-        <p class="k1" data-t="hk1">طريقك نحو</p>
-        <p class="k2" data-t="hk2">رخصة القيادة</p>
-        <p class="k3" data-t="hk3">يبدأ من هنا</p>
+        <p class="k1" data-t="hk1">معلّم السياقة</p>
+        <p class="k2" data-t="hk2">المناسب لك</p>
+        <p class="k3" data-t="hk3">قريب منك</p>
         <button class="btn sign hero-b" type="button" id="heroBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span data-t="heroB">ابحث الآن</span></button>
       </div>
     </div>
@@ -348,8 +347,6 @@ pre.msg{white-space:pre-wrap;font:.9rem/1.8 var(--body);background:#0b0b0e;borde
 
     <div class="tiles" id="tiles"></div>
 
-    <div class="gl ready" id="ready"></div>
-    <div class="gl daily" id="daily"></div>
     <section style="display:grid;gap:10px" id="favSec" hidden>
       <div class="head"><h2 id="favT">❤️ المفضلين</h2></div>
       <div class="rail" id="favRail"></div>
@@ -370,7 +367,7 @@ pre.msg{white-space:pre-wrap;font:.9rem/1.8 var(--body);background:#0b0b0e;borde
       <p data-t="lrnP">سجّل طلبك بولايتك ونوع الجير، ويشوفه المعلّمين والمعلّمات في منطقتك ويتواصلون معك. لازم يكون عمرك 18 سنة أو أكثر.</p>
       <button class="btn sign" type="button" id="learnBtn" style="justify-self:start" data-t="lrnB">🎓 سجّل كمتعلّم</button>
     </section>
-    <footer class="foot"><b data-t="cpy1">© 2026 رخصتي — جميع الحقوق محفوظة</b><br><span data-t="cpy2">سالم الجابري · مسقط، سلطنة عُمان</span><br><a href="https://techlights.app" target="_blank" rel="noopener" dir="ltr" style="color:inherit;font-weight:700">🌐 techlights.app</a><br><span dir="ltr">design.omani1@gmail.com</span></footer>
+    <footer class="foot"><small data-t="srcX" style="display:block;margin-bottom:8px;opacity:.85">رخصتي منصة خاصة تربط المتعلّمين بمعلّمي السياقة، وغير تابعة لأي جهة حكومية.</small><b data-t="cpy1">© 2026 رخصتي — جميع الحقوق محفوظة</b><br><span data-t="cpy2">سالم الجابري · مسقط، سلطنة عُمان</span><br><a href="https://techlights.app" target="_blank" rel="noopener" dir="ltr" style="color:inherit;font-weight:700">🌐 techlights.app</a><br><span dir="ltr">design.omani1@gmail.com</span></footer>
   </section>
 
   <!-- ===== البحث ===== -->
@@ -395,22 +392,10 @@ pre.msg{white-space:pre-wrap;font:.9rem/1.8 var(--body);background:#0b0b0e;borde
   <!-- ===== حصصي ===== -->
   <section class="view" id="v-book" hidden>
     <h1 class="vtitle" data-t="bookT">حصصي</h1>
-    <p class="vsub" data-t="bookS">تابع مواعيد حصصك وتقدّمك لين الاختبار.</p>
+    <p class="vsub" data-t="bookS">نظّم مواعيد حصصك مع معلّمك.</p>
     <div id="bookBody" style="display:grid;gap:12px"></div>
   </section>
 
-  <!-- ===== تعلّم ===== -->
-  <section class="view" id="v-learn" hidden>
-    <h1 class="vtitle" data-t="lrnT">تعلّم السياقة</h1>
-    <div class="card gov-src" style="display:grid;gap:6px;border-inline-start:4px solid #f5c542">
-      <b data-t="srcH">📌 المصدر الرسمي</b>
-      <p style="margin:0;font-size:.92rem;line-height:1.6" data-t="srcP">محتوى التعلّم هنا تعليمي ومبسّط. المرجع الرسمي لقوانين المرور والإشارات واشتراطات رخصة القيادة في سلطنة عُمان هو شرطة عُمان السلطانية.</p>
-      <a href="https://www.rop.gov.om" target="_blank" rel="noopener" style="font-weight:700;color:#f5c542" data-t="srcL">🔗 شرطة عُمان السلطانية — rop.gov.om</a>
-      <small style="opacity:.8" data-t="srcN">رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.</small>
-    </div>
-    <div class="segbar" id="lrnSeg"></div>
-    <div id="lrnBody" style="display:grid;gap:12px"></div>
-  </section>
 
   </div>
 </main>
@@ -453,7 +438,7 @@ const L = (a, e) => EN() ? e : a;
 const pick2 = v => Array.isArray(v) ? v[EN() ? 1 : 0] : v;
 const gn = x => EN() ? (GN[x] || x) : x;
 const T = {
-  brand:['رخصتي','Rukhsati'], tag:['تعليم السياقة في عُمان','Driving lessons in Oman'], iamT:['👤 دخول / تسجيل','👤 Sign in / Join'],
+  brand:['رخصتي','Rukhsati'], tag:['منصة معلّمي السياقة في عُمان','Driving instructors in Oman'], iamT:['👤 دخول / تسجيل','👤 Sign in / Join'],
   h1:['معلّم سياقة مرخّص قريب منك','A licensed driving instructor near you'],
   lead:['اختار ولايتك ونوع الجير، وقارن أسعار الحصص، وكلّم المعلّم أو المعلّمة مباشرة.','Pick your wilayat and gearbox, compare lesson prices, and contact the instructor directly.'],
   demo:['نموذج تجريبي · المعلّمين أمثلة','Prototype · sample instructors'],
@@ -465,12 +450,11 @@ const T = {
   lrnB:['🎓 سجّل كمتعلّم','🎓 Register as a learner'],
   joinB:['سجّل كمعلّم سياقة','Join as an instructor'],
   cpy1:['© 2026 رخصتي — جميع الحقوق محفوظة','© 2026 Rukhsati — All rights reserved'], cpy2:['سالم الجابري · مسقط، سلطنة عُمان','Salem Aljabri · Muscat, Sultanate of Oman'],
-  hk1:['طريقك نحو','Your road to'], hk2:['رخصة القيادة','a driving licence'], hk3:['يبدأ من هنا','starts here'], heroB:['ابحث الآن','Search now'],
+  hk1:['معلّم السياقة','The right driving'], hk2:['المناسب لك','instructor for you'], hk3:['قريب منك','near you'], heroB:['ابحث الآن','Search now'],
   stN:['معلّم مسجّل','Instructors'], stW:['ولاية مغطّاة','Wilayats covered'], stP:['أقل سعر حصة (ر.ع)','Lowest lesson (OMR)'], allB:['عرض الكل ‹','See all ›'],
   findT:['ابحث عن معلّم','Find an instructor'], findS:['اختار محافظتك وولايتك ونوع الجير، وقارن الأسعار.','Pick your governorate, wilayat and gearbox, and compare prices.'],
-  bookT:['حصصي','My lessons'], bookS:['تابع مواعيد حصصك وتقدّمك لين الاختبار.','Track your lesson times and progress to the test.'], lrnT:['تعلّم السياقة','Learn to drive'],
-  srcS:['📌 المصدر الرسمي لقوانين المرور والرخص: شرطة عُمان السلطانية','📌 Official source for traffic laws & licensing: Royal Oman Police'], srcX:['رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.','Rukhsati is a private app and is not affiliated with any government entity.'],
-  srcH:['📌 المصدر الرسمي','📌 Official source'], srcP:['محتوى التعلّم هنا تعليمي ومبسّط. المرجع الرسمي لقوانين المرور والإشارات واشتراطات رخصة القيادة في سلطنة عُمان هو شرطة عُمان السلطانية.','The learning content here is simplified and educational. The official reference for traffic laws, road signs and driving-licence requirements in Oman is the Royal Oman Police.'], srcL:['🔗 شرطة عُمان السلطانية — rop.gov.om','🔗 Royal Oman Police — rop.gov.om'], srcN:['رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.','Rukhsati is a private app, not affiliated with any government entity.']
+  bookT:['حصصي','My lessons'], bookS:['نظّم مواعيد حصصك مع معلّمك.','Organise your lesson times with your instructor.'], lrnT:['تعلّم السياقة','Learn to drive'],
+  srcX:['رخصتي منصة خاصة تربط المتعلّمين بمعلّمي السياقة، وغير تابعة لأي جهة حكومية.','Rukhsati is a private platform connecting learners with driving instructors. It is not affiliated with any government entity.'],
 };
 const S = Object.assign({ gov:'مسقط', area:'السيب', gear:'any', sex:'any' }, LS.get('rk-s', {}));
 const omr = n => (Math.round(n*1000)/1000).toLocaleString('en',{maximumFractionDigits:3});
@@ -478,22 +462,6 @@ const OMR = () => L('ر.ع','OMR');
 function toast(t){ const e=$('toast'); e.textContent=t; e.hidden=false; clearTimeout(e._t); e._t=setTimeout(()=>e.hidden=true,2600); }
 function el(tag, attrs, ...kids){ const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs||{})){ if(k==='text') e.textContent=v; else if(k.startsWith('on')) e[k]=v; else e.setAttribute(k,v); } kids.flat().forEach(k=>k!=null&&e.append(k)); return e; }
 
-// مصدر المعلومات الحكومية ظاهر في كل الصفحات (سياسة جوجل: الادعاءات المضللة)
-(function govSource(){
-  const ROP = 'https://www.rop.gov.om';
-  const line = () => { const d = document.createElement('div'); d.className = 'src-line';
-    d.innerHTML = '<span data-t="srcS">📌 المصدر الرسمي لقوانين المرور والرخص: شرطة عُمان السلطانية</span> — <a class="src-link" href="' + ROP + '">rop.gov.om</a><br><small data-t="srcX">رخصتي تطبيق خاص، وغير تابع لأي جهة حكومية.</small>'; return d; };
-  document.querySelectorAll('section.view').forEach(v => { if(!v.querySelector(':scope > .src-line')) v.appendChild(line()); });
-  const home = document.getElementById('v-home'), card = document.querySelector('#v-learn .gov-src');
-  if(home && card && !home.querySelector('.gov-src')){ const c = card.cloneNode(true); const hero = home.querySelector('.hero'); hero ? hero.after(c) : home.prepend(c); }
-  document.querySelectorAll('.gov-src a').forEach(a => a.classList.add('src-link'));
-  const st = document.createElement('style');
-  st.textContent = '.src-line{margin:18px 4px 6px;padding:10px 12px;border-radius:12px;background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.35);font-size:.85rem;line-height:1.6;text-align:center}.src-line a{color:#f5c542;font-weight:700}.src-line small{opacity:.8}#v-home .gov-src{margin:12px 0}';
-  document.head.appendChild(st);
-  document.addEventListener('click', e => { const a = e.target.closest('a.src-link'); if(!a) return; e.preventDefault();
-    try{ const B = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser; if(B && B.open){ B.open({ url: ROP }); return; } }catch(x){}
-    const w = window.open(ROP, '_blank'); if(!w) location.href = ROP; });
-})();
 function applyLang(){
   document.documentElement.lang = LANG; document.documentElement.dir = EN() ? 'ltr' : 'rtl';
   document.querySelectorAll('[data-t]').forEach(n => { const v = T[n.dataset.t]; if(v) n.textContent = v[EN()?1:0]; });
@@ -592,7 +560,7 @@ function request(d){
       el('div',{class:'row2'}, fld('rqPack',L('الحصص','Lessons'),pack), fld('rqGear',L('الجير','Gearbox'),gear)),
       el('div',{class:'row2'}, fld('rqLvl',L('مستواك','Your level'),lvl), fld('rqTime',L('الوقت','Time'),time)),
       name, el('p',{class:'hint',text:L('هذي الرسالة اللي توصل المعلّم:','This is the message the instructor gets:')}), out,
-      el('label',{class:'ck'}, age, el('span',{text:L('أقر إن عمري 18 سنة أو أكثر، حسب شروط الحصول على رخصة السياقة لدى شرطة عُمان السلطانية.','I confirm I am 18 or older, as required for a driving licence by the Royal Oman Police.')})),
+      el('label',{class:'ck'}, age, el('span',{text:L('أقر إن عمري 18 سنة أو أكثر.','I confirm I am 18 or older.')})),
       el('div',{class:'acts'}, el('a',{class:'btn wa',href:'#',target:'_blank',rel:'noopener',text:L('💬 أرسل بالواتساب','💬 Send on WhatsApp'),onclick:e=>{ if(!age.checked){ e.preventDefault(); toast(L('لازم يكون عمرك 18 سنة أو أكثر، أكّد العمر أول','You must be 18 or older — please confirm your age first')); return; } e.currentTarget.href='https://wa.me/'+d.phone+'?text='+encodeURIComponent(out.textContent); }}), el('button',{class:'btn line',type:'button',text:L('📋 نسخ الرسالة','📋 Copy message'),onclick:()=>{ if(!age.checked) return toast(L('لازم يكون عمرك 18 سنة أو أكثر، أكّد العمر أول','You must be 18 or older — please confirm your age first')); copy(out.textContent); }})),
       el('p',{class:'hint',text:L('الاتفاق على المواعيد والدفع يكون بينك وبين المعلّم مباشرة.','Schedule and payment are agreed directly between you and the instructor.')}),
       closeBtn(close));
@@ -722,7 +690,7 @@ function learnForm(b, close, A){
     el('div',{class:'row2'}, fld('lGov',L('المحافظة','Governorate'),gsel), fld('lArea',L('الولاية','Wilayat'),asel)),
     el('div',{class:'row2'}, fld('lGear',L('الجير','Gearbox'),gear), fld('lWant',L('أبي','I prefer'),want)),
     fld('lNotes',L('ملاحظة','Note'),notes),
-    A ? null : el('label',{class:'ck'}, age, el('span',{text:L('عمري 18 سنة أو أكثر (حسب اشتراطات شرطة عُمان السلطانية).','I am 18 or older (Royal Oman Police requirement).')})),
+    A ? null : el('label',{class:'ck'}, age, el('span',{text:L('عمري 18 سنة أو أكثر.','I am 18 or older.')})),
     A ? null : el('label',{class:'ck'}, ok, el('span',{text:L('أوافق إن اسمي ورقمي يظهرون للمعلّمين المسجّلين في ولايتي عشان يتواصلون معي.','I agree my name and number are shown to registered instructors in my wilayat so they can contact me.')})));
   const send = el('button',{class:'btn main',type:'button',text:A?L('💾 حفظ التعديلات','💾 Save changes'):L('📤 سجّل طلبي','📤 Submit my request'),onclick:async()=>{
     const phone = A ? A.phone : normPhone(ph.value);

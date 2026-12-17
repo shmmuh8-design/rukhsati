@@ -166,7 +166,7 @@ function instCard(d){
 /* ---------- الرئيسية ---------- */
 function homeDraw(){
   if(!$('v-home')) return;
-  readyDraw(); dailyDraw(); if(!LOADING) favDraw();
+  if(!LOADING) favDraw();
   const hidden = new Set(LS.get('rk-hide', []));
   const all = DATA.filter(d => !hidden.has(d.id));
   const cov = new Set(); all.forEach(d => d.areas.forEach(a => a.startsWith('gov:') ? (GOV[a.slice(4)]||[]).forEach(w => cov.add(w)) : cov.add(a)));
@@ -212,7 +212,7 @@ function bookView(){
     el('div',{class:'prog-h'}, el('div',{}, el('b',{class:'num',text:done+(goal?' / '+goal:'')}), el('span',{text:L(' حصة حضرتها',' lessons done')})),
       el('button',{class:'btn line sm',type:'button',text:goal?L('🎯 تعديل الهدف','🎯 Edit goal'):L('🎯 حدد عدد الحصص','🎯 Set your goal'),onclick:setGoal})),
     el('div',{class:'bar'}, el('i',{style:'width:'+pct+'%'})),
-    el('p',{class:'hint',text:goal ? (done>=goal ? L('🎉 خلّصت الحصص! جاهز تحجز موعد الاختبار؟','🎉 All lessons done! Ready to book your test?') : L('باقي '+(goal-done)+' حصة على هدفك',(goal-done)+' lessons to go')) : L('حدد عدد الحصص في باقتك عشان تتابع تقدّمك.','Set how many lessons are in your package to track progress.')})));
+    el('p',{class:'hint',text:goal ? (done>=goal ? L('🎉 خلّصت كل حصص باقتك!','🎉 All lessons in your package done!') : L('باقي '+(goal-done)+' حصة على هدفك',(goal-done)+' lessons to go')) : L('حدد عدد الحصص في باقتك عشان تتابع تقدّمك.','Set how many lessons are in your package to track progress.')})));
   v.append(el('button',{class:'btn sign wide',type:'button',text:L('➕ أضف موعد حصة','➕ Add a lesson'),onclick:()=>addLesson()}));
   const card = x => {
     const d = DATA.find(i => i.id === x.iid);
@@ -228,11 +228,6 @@ function bookView(){
   v.append(el('h3',{class:'sec',text:L('الحصص الجاية','Upcoming lessons')}));
   v.append(...(up.length ? up.map(card) : [el('div',{class:'empty',text:L('ما فيه مواعيد. أضف موعد حصتك الجاية وتابعه هنا 📅','No lessons yet. Add your next lesson and track it here 📅')})]));
   if(past.length){ v.append(el('h3',{class:'sec',text:L('حصص حضرتها','Completed')})); v.append(...past.map(card)); }
-  const TD = [[L('البطاقة الشخصية سارية','Valid ID card')],[L('ملف أو شهادة التدريب من معلّمك','Training file / certificate from your instructor')],[L('نظارتك الطبية إذا تحتاجها','Your glasses if you need them')],[L('تأكدت من موعد الاختبار ومكانه','Confirmed test time and place')],[L('راجعت الإشارات والاختبار التجريبي','Reviewed signs and the practice test')],[L('نمت زين، وبوصل قبل الموعد بربع ساعة','Slept well, arriving 15 minutes early')]];
-  const td = LS.get('rk-testday', []);
-  v.append(el('h3',{class:'sec',text:L('🎒 قائمة يوم الاختبار','🎒 Test-day checklist')}));
-  v.append(el('div',{class:'gl',style:'padding:4px 0'}, ...TD.map(([t], i) => el('button',{type:'button',class:'chk'+(td.includes(i)?' on':''),onclick:()=>{ const x = LS.get('rk-testday', []); const k = x.indexOf(i); k<0 ? x.push(i) : x.splice(k,1); LS.set('rk-testday', x); bookView(); }}, el('i',{text:td.includes(i)?'✓':''}), el('span',{text:t})))));
-  v.append(el('p',{class:'hint',text:L('ℹ️ قائمة عامة للتذكير. تأكد من المتطلبات الرسمية من شرطة عُمان السلطانية.','ℹ️ A general reminder list. Check the official requirements with the Royal Oman Police.')}));
   v.append(el('p',{class:'hint center',text:L('مواعيدك محفوظة في جوالك بس، وما توصل لأحد.','Your lessons are saved on your phone only.')}));
 }
 function setGoal(){
@@ -345,26 +340,25 @@ function go(name, sub){
   window.scrollTo({ top: 0 });
   if(name === 'find') findView();
   if(name === 'book') bookView();
-  if(name === 'learn') learnView(sub);
   if(name === 'home') homeDraw();
 }
 window.go = go;
 
 function tabbar(){
-  const items = [['home','home',L('الرئيسية','Home')],['find','search',L('ابحث','Search')],['book','cal',L('حصصي','Lessons')],['learn','book',L('تعلّم','Learn')],['acct','user',L('حسابي','Account')]];
+  const items = [['home','home',L('الرئيسية','Home')],['find','search',L('ابحث','Search')],['book','cal',L('حصصي','Lessons')],['acct','user',L('حسابي','Account')]];
   $('tabbar').innerHTML = items.map(([k, i, t]) => `<button type="button" data-go="${k}" aria-current="${CUR===k?'page':'false'}">${ic(i)}<span>${t}</span></button>`).join('');
   $('tabbar').onclick = e => { const b = e.target.closest('[data-go]'); if(b) go(b.dataset.go); };
 }
 function homeStatic(){
   $('heroBtn').onclick = () => go('find');
   $('allBtn').onclick = () => go('find');
-  const tiles = [['book',L('تعلّم السياقة','Learn to drive'),()=>go('learn','les')],['quiz',L('اختبار تجريبي','Practice test'),()=>go('learn','quiz')],['sign',L('الإشارات','Road signs'),()=>go('learn','sig')],['cal',L('حصصي','My lessons'),()=>go('book')]];
+  const tiles = [['search',L('ابحث عن معلّم','Find an instructor'),()=>go('find')],['cal',L('حصصي','My lessons'),()=>go('book')],['user',L('سجّل كمعلّم','Join as instructor'),()=>$('joinBtn').click()],['book',L('سجّل كمتعلّم','Join as learner'),()=>$('learnBtn').click()]];
   $('tiles').replaceChildren(...tiles.map(([i, t, f]) => { const b = el('button',{type:'button',class:'tile',onclick:f}); b.innerHTML = `<span class="tile-i">${ic(i)}</span>`; b.append(el('span',{text:t})); return b; }));
 }
 window.RKUI = {
   afterDraw(){ homeDraw(); if(CUR === 'find') findView(); },
-  lang(){ tabbar(); homeStatic(); if(CUR === 'find') findView(); if(CUR === 'book') bookView(); if(CUR === 'learn') learnView(); homeDraw(); }
+  lang(){ tabbar(); homeStatic(); if(CUR === 'find') findView(); if(CUR === 'book') bookView(); homeDraw(); }
 };
 RKUI.lang();
-go(/^#(map|find)$/.test(location.hash) ? 'find' : location.hash === '#learn' ? 'learn' : location.hash === '#book' ? 'book' : 'home');
+go(/^#(map|find)$/.test(location.hash) ? 'find' : location.hash === '#book' ? 'book' : 'home');
 })();
